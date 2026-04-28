@@ -1,0 +1,37 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+
+
+import { useState } from "react";
+
+export default function App() {
+  const [question, setQuestion] = useState("");
+  const [response, setResponse] = useState("");
+
+  const handleAsk = async () => {
+    setResponse("✨ Try pastel outfits with minimal makeup for a soft aesthetic look!");
+  };
+
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>Rêvya ✨</h1>
+
+      <textarea
+        placeholder="Ask for outfit ideas..."
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+      />
+
+      <br /><br />
+
+      <button onClick={handleAsk}>Ask AI</button>
+
+      <p>{response}</p>
+    </div>
+  );
+}
